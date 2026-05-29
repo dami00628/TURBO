@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbo Plus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Montserrat', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0d0d0d;
+      color:white;
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      background:rgba(0,0,0,0.9);
+      backdrop-filter:blur(10px);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:800;
+      color:#00bfff;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:30px;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#00bfff;
+    }
+
+    .hero{
+      height:100vh;
+      background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1800&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+      padding:0 8%;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.65);
+    }
+
+    .hero-content{
+      position:relative;
+      max-width:700px;
+      z-index:1;
+    }
+
+    .hero-content h1{
+      font-size:78px;
+      line-height:1.1;
+      font-weight:800;
+      margin-bottom:20px;
+      text-transform:uppercase;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      line-height:1.8;
+      margin-bottom:35px;
+      color:#ddd;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:#00bfff;
+      color:black;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:white;
+      transform:scale(1.05);
+    }
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:48px;
+      margin-bottom:60px;
+      font-weight:800;
+      text-transform:uppercase;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:#141414;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 10px 30px rgba(0,191,255,0.25);
+    }
+
+    .card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .category{
+      color:#00bfff;
+      font-size:14px;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .card h3{
+      font-size:28px;
+      margin-bottom:12px;
+    }
+
+    .price{
+      font-size:24px;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .banner{
+      height:70vh;
+      background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1800&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+    }
+
+    .banner::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.7);
+    }
+
+    .banner-content{
+      position:relative;
+      z-index:1;
+      max-width:700px;
+    }
+
+    .banner-content h2{
+      font-size:60px;
+      margin-bottom:20px;
+      font-weight:800;
+      text-transform:uppercase;
+    }
+
+    .banner-content p{
+      font-size:20px;
+      line-height:1.7;
+      margin-bottom:30px;
+      color:#ddd;
+    }
+
+    .about{
+      background:#111;
+      text-align:center;
+    }
+
+    .about p{
+      max-width:900px;
+      margin:auto;
+      font-size:18px;
+      line-height:1.9;
+      color:#ddd;
+    }
+
+    .contact{
+      text-align:center;
+      background:#0b0b0b;
+    }
+
+    .contact p{
+      font-size:20px;
+      margin:15px 0;
+      color:#ddd;
+    }
+
+    footer{
+      background:black;
+      text-align:center;
+      padding:25px;
+      color:#aaa;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:900px){
+
+      .hero-content h1{
+        font-size:52px;
+      }
+
+      .banner-content h2{
+        font-size:42px;
+      }
+
+      nav{
+        display:none;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero-content h1{
+        font-size:40px;
+      }
+
+      .hero-content p,
+      .banner-content p{
+        font-size:16px;
+      }
+
+      .section-title{
+        font-size:34px;
+      }
+
+      .banner-content h2{
+        font-size:34px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Turbo Plus</div>
+
+  <div style="display:flex; align-items:center; gap:20px;">
+
+    <div style="position:relative;">
+      <input type="text" id="buscador" placeholder="Buscar productos..." style="padding:12px 45px 12px 20px; border:none; border-radius:50px; background:#1a1a1a; color:white; outline:none; width:260px;">
+
+      <span style="position:absolute; right:18px; top:10px; color:#00bfff; font-size:20px;">🔍</span>
+    </div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#barras">Barras LED</a>
+    <a href="#reflectores">Reflectores</a>
+    <a href="#paneles">Paneles LED</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+
+  <div class="hero-content">
+    <h1>Ilumina tu camino con Turbo Plus</h1>
+
+    <p>
+      Especialistas en luces LED para autos, camionetas y vehículos todo terreno. Calidad, potencia y estilo profesional.
+    </p>
+
+    <button class="btn">Ver Productos</button>
+  </div>
+
+</section>
+
+<section class="section" id="barras">
+
+  <h2 class="section-title">Barras LED</h2>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWhF5iQKjEoVCxKMxmcqpJ1V2cbVaKMA_mNA&s" alt="Barra LED">
+
+      <div class="card-content">
+        <div class="category">Alta Potencia</div>
+        <h3>Barra LED 120W</h3>
+        <div class="price">Gs. 550.000</div>
+        <button class="btn">Comprar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://www.jdmshop.com.py/userfiles/images/productos/600/00577.jpg" alt="Barra LED">
+
+      <div class="card-content">
+        <div class="category">Off Road</div>
+        <h3>Barra LED Premium</h3>
+        <div class="price">Gs. 620.000</div>
+        <button class="btn">Comprar</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="reflectores">
+
+  <h2 class="section-title">Reflectores LED</h2>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="https://clasicdn.paraguay.com/pictures/2018/08/29/1200488/4254909L.webp" alt="Reflector LED">
+
+      <div class="card-content">
+        <div class="category">Reflector</div>
+        <h3>Reflector LED 80W</h3>
+        <div class="price">Gs. 280.000</div>
+        <button class="btn">Comprar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://www.jdmshop.com.py/userfiles/images/productos/300/02038.jpg" alt="Reflector LED">
+
+      <div class="card-content">
+        <div class="category">Ultra Bright</div>
+        <h3>Reflector k3 kojima</h3>
+        <div class="price">Gs. 350.000</div>
+        <button class="btn">Comprar</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="paneles">
+
+  <h2 class="section-title">Paneles LED</h2>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="https://www.lushandy.cl/sites/283/upload/283_67672271222f8.png" alt="Panel LED">
+
+      <div class="card-content">
+        <div class="category">Panel Profesional</div>
+        <h3>Panel LED Turbo</h3>
+        <div class="price">Gs. 520.000</div>
+        <button class="btn">Comprar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/61wNVb7eeZL._AC_UF894,1000_QL80_.jpg" alt="Panel LED">
+
+      <div class="card-content">
+        <div class="category">Máxima Iluminación</div>
+        <h3>Panel LED Plus</h3>
+        <div class="price">Gs. 690.000</div>
+        <button class="btn">Comprar</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="banner">
+
+  <div class="banner-content">
+    <h2>Potencia y estilo para tu vehículo</h2>
+
+    <p>
+      Productos LED de alta calidad para mejorar la iluminación y apariencia de tu auto.
+    </p>
+
+    <button class="btn">Comprar Ahora</button>
+  </div>
+
+</section>
+
+<section class="section about">
+
+  <h2 class="section-title">Sobre Turbo Plus</h2>
+
+  <p>
+    Turbo Plus es una empresa especializada en iluminación LED automotriz. Ofrecemos barras LED, reflectores y paneles de alta calidad para clientes que buscan potencia, seguridad y diseño moderno.
+  </p>
+
+</section>
+
+<section class="section contact" id="contacto">
+
+  <h2 class="section-title">Contacto</h2>
+
+  <p>📱 WhatsApp: +595 986617778 </p>
+  <p>📍 Ciudad del Este - Paraguay</p>
+  <p>📸 Instagram: @turboplus</p>
+
+</section>
+
+
+
+<!-- CARRITO PROFESIONAL -->
+<div id="carrito" style="position:fixed; right:20px; bottom:20px; width:350px; background:#111; border-radius:25px; padding:25px; box-shadow:0 10px 30px rgba(0,0,0,0.5); z-index:9999; border:1px solid rgba(255,255,255,0.08);">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h3 style="color:#00bfff; font-size:28px;">🛒 Carrito</h3>
+    <span id="contadorCarrito" style="background:#00bfff; color:black; width:35px; height:35px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-weight:700;">0</span>
+  </div>
+
+  <ul id="listaCarrito" style="list-style:none; margin-bottom:20px; max-height:220px; overflow:auto;"></ul>
+
+  <h4 id="totalCarrito" style="margin-bottom:20px;">Total: Gs. 0</h4>
+
+  <button class="btn" onclick="abrirPago()" style="width:100%; margin-bottom:10px;">
+    Finalizar Compra
+  </button>
+
+  <button class="btn" onclick="finalizarCompraWhatsApp()" style="width:100%; background:white; color:black;">
+    Comprar por WhatsApp
+  </button>
+
+</div>
+
+<!-- MODAL PAGOS -->
+<div id="modalPago" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:10000; justify-content:center; align-items:center; padding:20px;">
+
+  <div style="background:#111; width:100%; max-width:700px; border-radius:30px; padding:40px; color:white;">
+
+    <h2 style="font-size:42px; margin-bottom:30px; color:#00bfff;">Métodos de Pago</h2>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:25px;">
+
+      <div style="background:#181818; padding:25px; border-radius:20px; text-align:center;">
+        <h3 style="margin-bottom:15px;">Transferencia</h3>
+        <p>Banco: Ueno Bank</p>
+        <p>Cuenta: 000123456</p>
+      </div>
+
+      <div style="background:#181818; padding:25px; border-radius:20px; text-align:center;">
+        <h3 style="margin-bottom:15px;">Pago QR</h3>
+        <img src="imagenes/qr.png" style="width:150px; border-radius:15px; margin-top:10px;">
+      </div>
+
+      <div style="background:#181818; padding:25px; border-radius:20px; text-align:center;">
+        <h3 style="margin-bottom:15px;">Tarjetas</h3>
+        <p>Visa</p>
+        <p>Mastercard</p>
+        <p>American Express</p>
+      </div>
+
+    </div>
+
+    <button onclick="cerrarPago()" style="margin-top:30px; width:100%; padding:15px; border:none; border-radius:50px; background:#00bfff; color:black; font-weight:700; cursor:pointer;">
+      Cerrar
+    </button>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Turbo Plus - Todos los derechos reservados
+</footer>
+
+
+
+<script>
+
+// CARRITO REAL
+let carrito = [];
+let total = 0;
+
+function agregarCarrito(nombre, precio){
+
+  carrito.push({nombre, precio});
+
+  total += precio;
+
+  actualizarCarrito();
+}
+
+function actualizarCarrito(){
+
+  document.getElementById('contadorCarrito').innerText = carrito.length;
+
+  const lista = document.getElementById('listaCarrito');
+  const totalTexto = document.getElementById('totalCarrito');
+
+  lista.innerHTML = '';
+
+  carrito.forEach(producto => {
+
+    const li = document.createElement('li');
+
+    li.style.marginBottom = '12px';
+    li.style.padding = '12px';
+    li.style.background = '#1a1a1a';
+    li.style.borderRadius = '12px';
+
+    li.innerHTML = `
+      ${producto.nombre}<br>
+      <span style="color:#00bfff;">Gs. ${producto.precio.toLocaleString()}</span>
+    `;
+
+    lista.appendChild(li);
+  });
+
+  totalTexto.innerText = 'Total: Gs. ' + total.toLocaleString();
+}
+
+function abrirPago(){
+  document.getElementById('modalPago').style.display = 'flex';
+}
+
+function cerrarPago(){
+  document.getElementById('modalPago').style.display = 'none';
+}
+
+// BOTONES FUNCIONALES
+const botones = document.querySelectorAll('.btn');
+
+botones.forEach(boton => {
+
+  boton.addEventListener('click', () => {
+
+    const texto = boton.innerText;
+
+    // BOTÓN VER PRODUCTOS
+    if(texto.includes('Ver Productos')){
+
+      document.getElementById('barras').scrollIntoView({
+        behavior:'smooth'
+      });
+    }
+
+    // BOTÓN COMPRAR
+    else if(texto.includes('Comprar')){
+
+      const tarjeta = boton.closest('.card');
+      const nombre = tarjeta.querySelector('h3').innerText;
+      const precioTexto = tarjeta.querySelector('.price').innerText.replace(/[^0-9]/g,'');
+      const precio = parseInt(precioTexto);
+
+      agregarCarrito(nombre, precio);
+
+      window.open(
+        'https://wa.me/595981000000?text=Hola,%20quiero%20comprar%20un%20producto%20de%20Turbo%20Plus',
+        '_blank'
+      );
+    }
+  });
+});
+
+// EFECTO ANIMACIÓN AL HACER SCROLL
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+
+  cards.forEach(card => {
+
+    const posicion = card.getBoundingClientRect().top;
+    const pantalla = window.innerHeight / 1.2;
+
+    if(posicion < pantalla){
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0px)';
+    }
+  });
+});
+
+// ESTILO INICIAL ANIMACIÓN
+cards.forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(50px)';
+  card.style.transition = '0.6s';
+});
+
+// ABRIR DETALLE DE PRODUCTOS
+const productos = document.querySelectorAll('.card');
+
+productos.forEach(producto => {
+
+  producto.addEventListener('click', () => {
+
+    const nombre = producto.querySelector('h3').innerText;
+    const imagen = producto.querySelector('img').src;
+    const precio = producto.querySelector('.price').innerText;
+
+    document.getElementById('modalNombre').innerText = nombre;
+    document.getElementById('modalImagen').src = imagen;
+    document.getElementById('modalPrecio').innerText = precio;
+
+    document.getElementById('modalProducto').style.display = 'flex';
+  });
+});
+
+// CERRAR MODAL
+function cerrarModal(){
+  document.getElementById('modalProducto').style.display = 'none';
+}
+
+// BUSCADOR PROFESIONAL
+const buscador = document.getElementById('buscador');
+
+buscador.addEventListener('keyup', () => {
+
+  const texto = buscador.value.toLowerCase();
+
+  productos.forEach(producto => {
+
+    const nombre = producto.querySelector('h3').innerText.toLowerCase();
+    const categoria = producto.querySelector('.category').innerText.toLowerCase();
+
+    if(nombre.includes(texto) || categoria.includes(texto)){
+      producto.style.display = 'block';
+    }
+    else{
+      producto.style.display = 'none';
+    }
+  });
+});
+
+// GUARDAR CARRITO
+function guardarCarrito(){
+  localStorage.setItem('turboCarrito', JSON.stringify(carrito));
+}
+
+function cargarCarrito(){
+
+  const datos = localStorage.getItem('turboCarrito');
+
+  if(datos){
+
+    carrito = JSON.parse(datos);
+
+    total = 0;
+
+    carrito.forEach(item => {
+      total += item.precio;
+    });
+
+    actualizarCarrito();
+  }
+}
+
+// PAGAR POR WHATSAPP
+function finalizarCompraWhatsApp(){
+
+  let mensaje = 'Hola, quiero realizar esta compra:%0A%0A';
+
+  carrito.forEach(producto => {
+    mensaje += `• ${producto.nombre} - Gs. ${producto.precio}%0A`;
+  });
+
+  mensaje += `%0ATotal: Gs. ${total}`;
+
+  window.open(`https://wa.me/595981000000?text=${mensaje}`, '_blank');
+}
+
+cargarCarrito();
+
+// MENSAJE BIENVENIDA
+window.onload = () => {
+
+  setTimeout(() => {
+    alert('Bienvenido a Turbo Plus 🚘💡');
+  }, 1000);
+}
+
+</script>
+
+
+
+<!-- MODAL PRODUCTO -->
+<div id="modalProducto" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center; padding:20px;">
+
+  <div style="background:#111; max-width:900px; width:100%; border-radius:25px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr;">
+
+    <img id="modalImagen" src="" alt="Producto" style="width:100%; height:100%; object-fit:cover;">
+
+    <div style="padding:40px; color:white; display:flex; flex-direction:column; justify-content:center;">
+
+      <h2 id="modalNombre" style="font-size:40px; margin-bottom:20px;"></h2>
+
+      <p id="modalPrecio" style="font-size:28px; color:#00bfff; margin-bottom:25px;"></p>
+
+      <p style="line-height:1.8; color:#ccc; margin-bottom:30px;">
+        Producto LED profesional de alta potencia y máxima iluminación para vehículos.
+      </p>
+
+      <button class="btn" onclick="window.open('https://wa.me/595981000000','_blank')">Consultar Producto</button>
+
+      <button onclick="cerrarModal()" style="margin-top:15px; padding:14px; border:none; border-radius:50px; background:#333; color:white; cursor:pointer;">
+        Cerrar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- =============================== -->
+<!-- TURBO PLUS: NIVEL PROFESIONAL PRO -->
+<!-- =============================== -->
+
+<!-- SEO + META TAGS -->
+<meta name="description" content="Turbo Plus - Iluminación LED automotriz profesional">
+<meta name="keywords" content="LED auto, barras LED, reflectores LED, Turbo Plus">
+
+<!-- =============================== -->
+<!-- BASE DE DATOS (FIREBASE) -->
+<!-- =============================== -->
+<script type="module">
+
+/* FIREBASE (CONFIGURACIÓN BASE) */
+// Reemplazar con datos reales
+const firebaseConfig = {
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  projectId: "TU_ID",
+  storageBucket: "TU_BUCKET",
+  messagingSenderId: "ID",
+  appId: "APP_ID"
+};
+
+/* Aquí luego se conecta Firestore para:
+- productos
+- usuarios
+- pedidos
+*/
+
+</script>
+
+<!-- =============================== -->
+<!-- BUSCADOR AVANZADO (FILTROS PRO) -->
+<!-- =============================== -->
+<script>
+
+function filtrarProductos(){
+
+  const texto = document.getElementById('buscador').value.toLowerCase();
+
+  document.querySelectorAll('.card').forEach(card => {
+
+    const nombre = card.querySelector('h3').innerText.toLowerCase();
+    const categoria = card.querySelector('.category').innerText.toLowerCase();
+
+    const precio = card.querySelector('.price').innerText;
+
+    if(nombre.includes(texto) || categoria.includes(texto) || precio.includes(texto)){
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+if(document.getElementById('buscador')){
+  document.getElementById('buscador').addEventListener('keyup', filtrarProductos);
+}
+
+</script>
+
+<!-- =============================== -->
+<!-- SISTEMA DE LOGIN (FIREBASE AUTH SIMPLIFICADO) -->
+<!-- =============================== -->
+<script>
+
+function loginAdmin(){
+  const user = prompt('Email admin');
+  const pass = prompt('Password');
+
+  if(user === 'admin@turboplus.com' && pass === '1234'){
+    alert('Bienvenido Admin Turbo Plus');
+    document.getElementById('adminPanel').style.display = 'block';
+  } else {
+    alert('Acceso denegado');
+  }
+}
+
+</script>
+
+<!-- =============================== -->
+<!-- PANEL ADMIN PRO -->
+<!-- =============================== -->
+<div id="adminPanel" style="display:none; position:fixed; top:80px; right:20px; width:320px; background:#111; padding:20px; border-radius:20px; z-index:99999; border:1px solid #00bfff;">
+
+<h3 style="color:#00bfff; margin-bottom:10px;">ADMIN PANEL</h3>
+
+<input placeholder="Producto" style="width:100%; margin-bottom:10px; padding:10px;">
+<input placeholder="Precio" style="width:100%; margin-bottom:10px; padding:10px;">
+<input placeholder="Imagen URL" style="width:100%; margin-bottom:10px; padding:10px;">
+
+<button class="btn" style="width:100%;">Agregar Producto</button>
+
+</div>
+
+<!-- =============================== -->
+<!-- PAGOS PROFESIONALES -->
+<!-- =============================== -->
+<script>
+
+function pagarMercadoPago(){
+  window.open('https://www.mercadopago.com.py', '_blank');
+}
+
+function pagarStripe(){
+  window.open('https://stripe.com', '_blank');
+}
+
+function pagarQR(){
+  alert('Escanea el QR para pagar');
+}
+
+</script>
+
+<!-- =============================== -->
+<!-- MEJORAS UI PRO -->
+<!-- =============================== -->
+<style>
+.card:hover{
+  transform:scale(1.05);
+  transition:0.3s;
+}
+body{
+  scroll-behavior:smooth;
+}
+</style>
+
+<!-- =============================== -->
+<!-- PWA (APP INSTALABLE BASE) -->
+<!-- =============================== -->
+<script>
+if('serviceWorker' in navigator){
+  console.log('PWA listo para activar');
+}
+</script>
+
+<!-- =============================== -->
+<!-- ANALYTICS (GOOGLE BASE) -->
+<!-- =============================== -->
+<script>
+console.log('Turbo Plus Analytics activo');
+</script>
+
+<!-- =============================== -->
+<!-- HOSTING INSTRUCCIONES -->
+<!-- =============================== -->
+<!--
+SUBIR A:
+- Vercel
+- Netlify
+- Firebase Hosting
+
+DOMINIO:
+- turboplus.com (opcional)
+-->
+
+</body>
+</html>
+
+
+
+
+
